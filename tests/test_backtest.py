@@ -309,3 +309,53 @@ def test_a_solvent_account_is_never_marked_ruined():
     )
     assert not result.ruined
     assert result.ruined_at is None
+
+
+def test_a_round_turn_is_charged_the_full_spread_once():
+    bars = make_bars(closes=[1.1000] * 4, opens=[1.1000] * 4)
+    result = run_backtest(
+        bars,
+        EURUSD,
+        TargetSequence([10_000, 0, 0, 0]),
+        costs=CostModel(spread_pips=1.0),
+        initial_equity=10_000,
+    )
+    trade = result.trades[0]
+    # In and out on 10,000 units at 1.0 pip = 1.00 USD, counted once.
+    assert trade.spread_cost == pytest.approx(1.00)
+    assert result.total_spread_cost == pytest.approx(1.00)
+
+
+def test_a_flip_attributes_the_whole_accrued_swap_to_the_closed_trade():
+    # Long across several rollovers, then flip short. All the carry accrued
+    # while long belongs to the long trade, not half of it.
+    bars = make_bars(closes=[1.1000] * 5, start="2024-01-08 20:00", freq="1D")
+    result = run_backtest(
+        bars,
+        EURUSD,
+        TargetSequence([100_000, 100_000, 100_000, -100_000, -100_000]),
+        costs=CostModel(swap_long_pips_per_day=-0.15),
+        initial_equity=10_000,
+    )
+    trade = result.trades[0]
+    assert trade.units == pytest.approx(100_000)
+    # Held from bar 1 to bar 4: rollovers on the 9th, 10th (Wed, x3) and 11th.
+    assert trade.swap == pytest.approx(result.total_swap)
+    assert trade.swap < 0
+
+
+def test_costs_attributed_to_trades_reconcile_with_engine_totals():
+    # Anything left unattributed must be sitting on a position still open.
+    bars = synthetic_bars(3_000, seed=17)
+    result = run_backtest(
+        bars,
+        EURUSD,
+        ChurnEveryBar(1_000),
+        costs=CostModel(spread_pips=0.8, commission_per_million=60.0),
+        initial_equity=10_000,
+    )
+    attributed = sum(t.spread_cost for t in result.trades)
+    open_position_spread = abs(result.position.iloc[-1]) * 0.8 * 0.0001 / 2
+    assert attributed == pytest.approx(
+        result.total_spread_cost - open_position_spread, abs=1e-6
+    )

@@ -23,7 +23,7 @@ from dataclasses import dataclass, field
 import numpy as np
 import pandas as pd
 
-from .costs import CostModel, swap_days_between
+from .costs import CostModel, swap_day_schedule
 from .data import validate_bars
 from .instruments import Instrument
 from .strategy import BarContext, Strategy
@@ -41,6 +41,7 @@ class Trade:
     gross_pnl: float
     commission: float
     swap: float
+    spread_cost: float = 0.0
 
     @property
     def net_pnl(self) -> float:
@@ -75,6 +76,89 @@ class BacktestResult:
         """All costs as a positive number (swap may be a credit, hence the sign)."""
         return self.total_commission + self.total_spread_cost - self.total_swap
 
+    def slice(self, start: pd.Timestamp, end: pd.Timestamp | None = None) -> "BacktestResult":
+        """Restrict the result to ``[start, end]``, for scoring one window.
+
+        Used by walk-forward to score only the out-of-sample part of a run that
+        included a warm-up prefix. ``initial_equity`` becomes the equity at the
+        bar immediately before `start`, so the window's return is measured from
+        where it actually began rather than from the original balance.
+
+        Trades are kept when they *closed* inside the window, and cost totals
+        are rebuilt from those trades rather than inherited. Costs still sitting
+        on a position that was open when the window ended are therefore not
+        counted -- they land in whichever window closes the trade. The equity
+        curve is unaffected either way; this only concerns the reported totals.
+        """
+        window = self.equity.loc[start:end]
+        if window.empty:
+            raise ValueError(f"no bars in [{start}, {end}]")
+        before = self.equity.loc[: window.index[0]]
+        opening = (
+            float(before.iloc[-2]) if len(before) >= 2 else float(self.initial_equity)
+        )
+        kept = [t for t in self.trades if start <= t.exit_time <= (end or t.exit_time)]
+        return BacktestResult(
+            equity=window,
+            position=self.position.loc[start:end],
+            trades=kept,
+            total_commission=sum(t.commission for t in kept),
+            total_swap=sum(t.swap for t in kept),
+            total_spread_cost=sum(t.spread_cost for t in kept),
+            initial_equity=opening,
+            ruined_at=(
+                self.ruined_at
+                if self.ruined_at is not None and start <= self.ruined_at <= (end or self.ruined_at)
+                else None
+            ),
+        )
+
+
+class _FeatureRow:
+    """One row of the `prepare()` frame, without building a pandas Series.
+
+    ``features.iloc[i]`` costs tens of microseconds and dominates the run time
+    of a parameter search. This exposes the same ``row["name"]`` and
+    ``row.name`` access over the underlying numpy arrays.
+
+    It is a transient view: valid for the bar it was handed to, and cheap to
+    create precisely because it copies nothing. Do not retain one across bars --
+    call ``dict(row)`` if you need to keep a snapshot.
+    """
+
+    __slots__ = ("_columns", "_i")
+
+    def __init__(self, columns: dict[str, np.ndarray], i: int) -> None:
+        self._columns = columns
+        self._i = i
+
+    def __getitem__(self, key: str):
+        try:
+            return self._columns[key][self._i]
+        except KeyError:
+            raise KeyError(
+                f"no feature {key!r}; prepare() returned {list(self._columns)}"
+            ) from None
+
+    def __getattr__(self, key: str):
+        try:
+            return self._columns[key][self._i]
+        except KeyError:
+            raise AttributeError(key) from None
+
+    def __contains__(self, key: str) -> bool:
+        return key in self._columns
+
+    def keys(self):
+        return self._columns.keys()
+
+    def __iter__(self):
+        return iter(self._columns)
+
+    def __repr__(self) -> str:  # pragma: no cover - debugging aid
+        values = ", ".join(f"{k}={v[self._i]!r}" for k, v in self._columns.items())
+        return f"<features {values}>"
+
 
 class _Book:
     """Position accounting: weighted-average entry, scale in/out, and flips."""
@@ -85,6 +169,7 @@ class _Book:
         self.entry_time: pd.Timestamp | None = None
         self.swap_accrued = 0.0  # on the open position, account ccy
         self.commission_accrued = 0.0
+        self.spread_accrued = 0.0
 
     def apply(
         self, delta: float, price: float, when: pd.Timestamp
@@ -184,6 +269,11 @@ def run_backtest(
     features = strategy.prepare(bars)
     if features is not None and not features.index.equals(bars.index):
         raise ValueError("prepare() must return a frame indexed like `bars`")
+    feature_columns = (
+        None
+        if features is None
+        else {name: features[name].to_numpy() for name in features.columns}
+    )
 
     n = len(bars)
     opens = bars["open"].to_numpy(dtype=float)
@@ -205,13 +295,20 @@ def run_backtest(
     half_spread = costs.half_spread_price(instrument)
     ruined = False
     ruined_at: pd.Timestamp | None = None
+    # Precomputed once: rebuilding the rollover calendar per bar dominates the
+    # cost of a parameter search, which runs the engine hundreds of times.
+    swap_schedule = (
+        swap_day_schedule(index)
+        if (costs.swap_long_pips_per_day or costs.swap_short_pips_per_day)
+        else np.zeros(n)
+    )
 
     for i in range(n):
         rate = rates[i]
 
         # 1. Swap on the position held since the previous bar.
-        if i > 0 and book.units != 0:
-            days = swap_days_between(index[i - 1].to_pydatetime(), index[i].to_pydatetime())
+        if book.units != 0:
+            days = swap_schedule[i]
             if days:
                 swap_quote = costs.swap_for_days(instrument, book.units, days)
                 swap_acct = swap_quote * rate
@@ -227,17 +324,28 @@ def run_backtest(
             realised_cash -= comm
             book.commission_accrued += comm
             total_commission += comm
-            total_spread += abs(pending_delta) * half_spread * rate
+            spread_paid = abs(pending_delta) * half_spread * rate
+            total_spread += spread_paid
+            units_before = book.units
 
             realised_quote, closed_units, entry_price, entry_time = book.apply(
                 pending_delta, fill, index[i]
             )
-            if closed_units != 0:
+            if closed_units == 0:
+                # Pure open or add: this fill's spread belongs to the position.
+                book.spread_accrued += spread_paid
+            else:
                 realised_acct = realised_quote * rate
                 realised_cash += realised_acct
-                closed_fraction = abs(closed_units) / (
-                    abs(closed_units) + abs(book.units) if book.units else abs(closed_units)
-                )
+                # Fraction of the *previous* position being closed. Dividing by
+                # the resulting position instead would under-attribute on a
+                # flip, where the whole old position closes but a new one opens.
+                closed_fraction = abs(closed_units) / abs(units_before)
+                # This fill may close and open at once. Split its spread by the
+                # units doing each job, so the closing half lands on the trade
+                # being closed and the opening half stays with the new position.
+                exit_spread = abs(closed_units) * half_spread * rate
+                entry_spread = book.spread_accrued * closed_fraction
                 trades.append(
                     Trade(
                         entry_time=entry_time or index[i],
@@ -248,9 +356,13 @@ def run_backtest(
                         gross_pnl=realised_acct,
                         commission=comm,
                         swap=book.swap_accrued * closed_fraction,
+                        spread_cost=entry_spread + exit_spread,
                     )
                 )
                 book.swap_accrued -= book.swap_accrued * closed_fraction
+                book.spread_accrued = (
+                    book.spread_accrued - entry_spread + (spread_paid - exit_spread)
+                )
                 book.commission_accrued = 0.0
             pending_delta = 0.0
 
@@ -279,7 +391,9 @@ def run_backtest(
                 high=highs[i],
                 low=lows[i],
                 close=closes[i],
-                features=None if features is None else features.iloc[i],
+                features=(
+                    None if feature_columns is None else _FeatureRow(feature_columns, i)
+                ),
                 position=book.units,
                 equity=equity,
             )

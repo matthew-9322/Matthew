@@ -118,6 +118,51 @@ def rollovers_between(start: dt.datetime, end: dt.datetime) -> list[dt.datetime]
     return out
 
 
+def swap_day_schedule(index) -> "np.ndarray":
+    """Swap-days accrued in each bar's interval, for a whole `DatetimeIndex`.
+
+    Equivalent to calling `swap_days_between` on each consecutive pair (element
+    0 is 0.0, having no predecessor), but computed once for the series instead
+    of rebuilding the rollover calendar on every bar. The per-bar version is
+    O(days) each call, which dominates the run time of a parameter search.
+    """
+    import numpy as np
+
+    n = len(index)
+    out = np.zeros(n, dtype=float)
+    if n < 2:
+        return out
+
+    start = index[0].to_pydatetime()
+    end = index[-1].to_pydatetime()
+    stamps: list[dt.datetime] = []
+    weights: list[float] = []
+    day = start.astimezone(NY).date() - dt.timedelta(days=1)
+    last_day = end.astimezone(NY).date() + dt.timedelta(days=1)
+    while day <= last_day:
+        weekday = day.weekday()
+        if weekday < 5:  # Saturday and Sunday carry nothing
+            stamps.append(
+                dt.datetime.combine(day, dt.time(hour=ROLLOVER_HOUR), tzinfo=NY).astimezone(
+                    dt.timezone.utc
+                )
+            )
+            weights.append(3.0 if weekday == TRIPLE_SWAP_WEEKDAY else 1.0)
+        day += dt.timedelta(days=1)
+
+    if not stamps:
+        return out
+
+    import pandas as pd
+
+    roll_index = pd.DatetimeIndex(stamps).tz_convert("UTC")
+    cumulative = np.concatenate([[0.0], np.cumsum(weights)])
+    # Rollovers are counted in (previous, current], matching swap_days_between.
+    counts = np.searchsorted(roll_index.to_numpy(), index.to_numpy(), side="right")
+    out[1:] = cumulative[counts[1:]] - cumulative[counts[:-1]]
+    return out
+
+
 def swap_days_between(start: dt.datetime, end: dt.datetime) -> float:
     """Number of swap-days accrued in ``(start, end]``, with triple Wednesdays.
 
