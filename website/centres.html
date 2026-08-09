@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leisure centres — Denbighshire Leisure</title>
+<meta name="description" content="All eight Denbighshire Leisure centres: Rhyl, Prestatyn, St Asaph, Denbigh, Ruthin, Corwen, Llangollen and Nova Prestatyn. Facilities, opening hours, phone numbers and directions.">
+<meta name="theme-color" content="#073d47">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230d7185'/><text x='50' y='68' font-size='52' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'>DL</text></svg>">
+</head>
+<body data-page="centres">
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-header"></header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="crumbs"><a href="index.html">Home</a> / Centres</p>
+      <h1 data-cy="Canolfannau hamdden">Leisure centres</h1>
+      <p>Eight centres across Denbighshire, from the seafront at Rhyl to the Dee Valley at Corwen. Search by town, facility or what’s open right now.</p>
+    </div>
+  </section>
+
+  <div class="wrap"><p id="lang-note" hidden class="note" style="margin-top:1rem">Mae’r dudalen hon ar gael yn Gymraeg yn rhannol ar hyn o bryd. Mae cyfieithiad llawn ar y ffordd.</p></div>
+
+  <section class="section">
+    <div class="wrap">
+
+      <div class="filters">
+        <div class="field">
+          <label for="centre-search">Search</label>
+          <input type="search" id="centre-search" placeholder="Town, centre or facility…" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="filter-facility">Facility</label>
+          <select id="filter-facility"><option value="">Any facility</option></select>
+        </div>
+        <div class="field">
+          <label>Quick filters</label>
+          <div class="chips">
+            <button class="chip" type="button" id="filter-pool" aria-pressed="false">Has a pool</button>
+            <button class="chip" type="button" id="filter-open" aria-pressed="false">Open now</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="result-count" id="centres-count" role="status" aria-live="polite"></p>
+      <div class="grid grid--3" id="centres-grid"></div>
+
+      <div class="note mt-3">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+        <div>
+          <p><strong>Opening hours vary.</strong> Several centres are shared with schools, so daytime access can be limited in term time, and hours change over Christmas, Easter and bank holidays. The times shown are a guide — please ring the centre if you are making a special journey.</p>
+        </div>
+      </div>
+
+      <div class="cta-band mt-3">
+        <div>
+          <h2>Use them all on one membership</h2>
+          <p>Premium and Premium Plus members can train at every centre in the county — no extra charge, no separate sign-up.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--light" href="memberships.html">Compare memberships</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

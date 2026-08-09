@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class timetable — Denbighshire Leisure</title>
+<meta name="description" content="The full Denbighshire Leisure class timetable — studio cycling, BOX12, Studio X, yoga, Pilates, circuits and aqua classes at every centre. Filter by day, centre or class.">
+<meta name="theme-color" content="#073d47">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230d7185'/><text x='50' y='68' font-size='52' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'>DL</text></svg>">
+</head>
+<body data-page="timetable">
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-header"></header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="crumbs"><a href="index.html">Home</a> / Timetable</p>
+      <h1 data-cy="Amserlen dosbarthiadau">Class timetable</h1>
+      <p>Every class, every centre, one page. Members can book up to eight days ahead — online or by calling reception.</p>
+    </div>
+  </section>
+
+  <div class="wrap"><p id="lang-note" hidden class="note" style="margin-top:1rem">Mae’r dudalen hon ar gael yn Gymraeg yn rhannol ar hyn o bryd. Mae cyfieithiad llawn ar y ffordd.</p></div>
+
+  <section class="section">
+    <div class="wrap">
+
+      <div class="chips" id="tt-days" style="margin-bottom:1rem" role="group" aria-label="Choose a day"></div>
+
+      <div class="filters">
+        <div class="field">
+          <label for="tt-search">Search</label>
+          <input type="search" id="tt-search" placeholder="Class, room or town…" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="tt-centre">Centre</label>
+          <select id="tt-centre"><option value="">All centres</option></select>
+        </div>
+        <div class="field">
+          <label for="tt-class">Class</label>
+          <select id="tt-class"><option value="">All classes</option></select>
+        </div>
+        <div class="field">
+          <label>&nbsp;</label>
+          <button class="btn btn--ghost" type="button" id="tt-reset">Clear filters</button>
+        </div>
+      </div>
+
+      <p class="result-count" id="tt-count" role="status" aria-live="polite"></p>
+      <div id="tt-results"></div>
+
+      <div class="note mt-3">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+        <div>
+          <p><strong>Booking:</strong> classes are included in Premium and Premium Plus memberships. Non-members are welcome on a pay-as-you-go basis, subject to space. Studio cycling and BOX12 fill quickly — book ahead where you can, and let us know if you cannot make it so someone else can take the place.</p>
+        </div>
+      </div>
+
+      <section class="section--tight">
+        <h2>What the classes actually involve</h2>
+        <div class="grid grid--3">
+          <article class="card"><h3>Studio cycling</h3><p><strong>Club Cycle</strong> and <strong>Vibe</strong> are instructor-led rides on studio bikes. You control your own resistance, so a first-timer and a club cyclist can ride the same class.</p></article>
+          <article class="card"><h3>BOX12</h3><p>Twelve stations, twelve rounds, bags and gloves. High-intensity boxing circuits with a coach calling the changes. Wraps available at reception.</p></article>
+          <article class="card"><h3>Studio X</h3><p>Small-group functional training on sleds, rigs and rowers, coached the whole way through — the closest thing to personal training in a group setting.</p></article>
+          <article class="card"><h3>Aqua classes</h3><p>Aqua aerobics and aqua circuits give you a full workout with almost no impact on your joints. You do not need to be a strong swimmer.</p></article>
+          <article class="card"><h3>Yoga &amp; Pilates</h3><p>Strength, mobility and breathing work in a quiet studio. Mats and blocks provided; wear something you can move in.</p></article>
+          <article class="card"><h3>Strength &amp; Balance</h3><p>Evidence-based falls-prevention work for older adults, with seated options throughout and a cup of tea afterwards.</p></article>
+        </div>
+      </section>
+
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

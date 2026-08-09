@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Denbighshire Leisure — gyms, pools, classes &amp; attractions across Denbighshire</title>
+<meta name="description" content="Eight leisure centres, five pools and a full class timetable across Denbighshire — plus SC2, Nova, Ninja TAG and Rhyl Pavilion. Join from £42 a month and train at every centre.">
+<meta name="theme-color" content="#073d47">
+<meta property="og:title" content="Denbighshire Leisure">
+<meta property="og:description" content="Gyms, pools, classes and attractions across Denbighshire. One membership, every centre.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230d7185'/><text x='50' y='68' font-size='52' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'>DL</text></svg>">
+</head>
+<body data-page="home">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="alert-bar" id="alert-bar">
+  <div class="wrap alert-bar__inner">
+    <p>Opening hours change during school holidays and events — <a href="centres.html">check your centre</a></p>
+    <button class="alert-bar__close" type="button" aria-label="Dismiss notice">&times;</button>
+  </div>
+</div>
+
+<header id="site-header"></header>
+
+<div class="wrap"><p id="lang-note" hidden class="note" style="margin-top:1rem">Mae’r dudalen hon ar gael yn Gymraeg yn rhannol ar hyn o bryd. Mae cyfieithiad llawn ar y ffordd — diolch am eich amynedd.</p></div>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero__inner hero__grid">
+      <div>
+        <span class="hero-badge"><b>New</b> One membership. Every centre. Every class.</span>
+        <h1 data-cy="Symudwch yn Sir Ddinbych">Get moving in Denbighshire</h1>
+        <p class="lede">Eight leisure centres, five swimming pools, hundreds of classes a week and some of North Wales’ best days out — all run by a not-for-profit company that puts the money back into your community.</p>
+        <div class="btn-row">
+          <a class="btn btn--accent" href="memberships.html#join" data-cy="Ymunwch heddiw">Join today</a>
+          <a class="btn btn--outline-light" href="timetable.html" data-cy="Gweler yr amserlen">See the timetable</a>
+        </div>
+        <div class="hero__stats">
+          <div class="hero__stat"><strong>8</strong><span>leisure centres</span></div>
+          <div class="hero__stat"><strong>5</strong><span>swimming pools</span></div>
+          <div class="hero__stat"><strong>90+</strong><span>classes each week</span></div>
+          <div class="hero__stat"><strong>3</strong><span>day-out attractions</span></div>
+        </div>
+      </div>
+      <aside class="hero-panel" aria-label="Open right now">
+        <h2>Open right now</h2>
+        <p class="small">Live status across the county, based on today’s hours.</p>
+        <ul id="hero-open"></ul>
+        <a class="btn btn--light btn--sm btn--block" href="centres.html">All centres &amp; hours</a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Quick actions -->
+  <div class="wrap">
+    <nav class="quick" aria-label="Quick actions">
+      <a href="timetable.html">
+        <strong data-cy="Llyfrwch ddosbarth">Book a class</strong>
+        <span>Find today’s sessions near you</span>
+      </a>
+      <a href="swimming.html">
+        <strong data-cy="Nofio a gwersi">Swim &amp; lessons</strong>
+        <span>Pool times and Learn to Swim</span>
+      </a>
+      <a href="memberships.html">
+        <strong data-cy="Aelodaeth">Membership</strong>
+        <span>Compare plans from <span id="home-price">£42.00</span></span>
+      </a>
+      <a href="instructors.html">
+        <strong data-cy="Ein hyfforddwyr">Our instructors</strong>
+        <span>Meet the team at every centre</span>
+      </a>
+      <a href="contact.html#find">
+        <strong data-cy="Dod o hyd i ni">Find us</strong>
+        <span>Addresses, phones and maps</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Today's classes -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Today at a glance</span>
+        <h2>What’s on <span id="home-today-day">today</span></h2>
+        <p>A snapshot of the next few sessions across the county. The full week — filtered by centre, class or instructor — is on the timetable.</p>
+      </div>
+      <div id="home-today"></div>
+      <div class="btn-row mt-2"><a class="btn btn--ghost" href="timetable.html">View the full timetable</a></div>
+    </div>
+  </section>
+
+  <!-- Centres -->
+  <section class="section section--alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow" data-cy="Ein canolfannau">Our centres</span>
+        <h2>Train anywhere in the county</h2>
+        <p>Premium and Premium Plus members can use every centre — gym in Rhyl before work, swim in Ruthin after it.</p>
+      </div>
+      <div class="grid grid--3" id="home-centres"></div>
+      <div class="btn-row mt-2"><a class="btn btn--ghost" href="centres.html">All eight centres</a></div>
+    </div>
+  </section>
+
+  <!-- Why us -->
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Not-for-profit</span>
+        <h2>Every penny stays in Denbighshire</h2>
+        <p class="lede">Denbighshire Leisure Ltd exists to provide high quality, accessible leisure that attracts high levels of participation and improves the wellbeing of residents and visitors.</p>
+        <p>That means fair pricing, concession rates that actually help, referral schemes with the NHS, and free access programmes for young people during the school holidays. Any surplus goes straight back into the buildings, the pools and the people who run them.</p>
+        <div class="btn-row"><a class="btn" href="memberships.html">See membership options</a></div>
+      </div>
+      <div class="grid grid--2">
+        <article class="card"><div class="card__icon" data-icon="card"></div><h3>One membership</h3><p>Use every gym, pool, studio and class across the county on a single direct debit.</p></article>
+        <article class="card"><div class="card__icon" data-icon="users"></div><h3>Qualified instructors</h3><p>Every centre has a named team on the floor — inductions, programmes and reviews are included.</p></article>
+        <article class="card"><div class="card__icon" data-icon="heart"></div><h3>Health referral</h3><p>The National Exercise Referral Scheme runs at our centres with specialist instructors.</p></article>
+        <article class="card"><div class="card__icon" data-icon="swim"></div><h3>Families welcome</h3><p>Swimming lessons from age 3, junior gym, soft play and holiday activity camps.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Attractions -->
+  <section class="section section--alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow" data-cy="Diwrnodau allan">Days out</span>
+        <h2>More than leisure centres</h2>
+        <p>We also run some of the best-known attractions and venues on the North Wales coast.</p>
+      </div>
+      <div class="grid grid--4" id="home-attractions"></div>
+      <div class="btn-row mt-2"><a class="btn btn--ghost" href="attractions.html">All attractions &amp; venues</a></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section--tight">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2 data-cy="Barod i ddechrau?">Ready to start?</h2>
+          <p>Join online in under five minutes, or call into any centre and the team will get you set up, inducted and on a programme the same day.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--light" href="memberships.html#join">Join today</a>
+          <a class="btn btn--outline-light" href="contact.html">Talk to us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="site-footer"></footer>
+
+<noscript>
+  <div class="wrap" style="padding:2rem 0">
+    <p><strong>JavaScript is switched off.</strong> The pages below still work:</p>
+    <ul>
+      <li><a href="centres.html">Centres</a></li>
+      <li><a href="timetable.html">Timetable</a></li>
+      <li><a href="instructors.html">Our instructors</a></li>
+      <li><a href="swimming.html">Swimming</a></li>
+      <li><a href="attractions.html">Attractions</a></li>
+      <li><a href="memberships.html">Membership</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</noscript>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

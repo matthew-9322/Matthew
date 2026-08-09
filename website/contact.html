@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact us — Denbighshire Leisure</title>
+<meta name="description" content="Phone numbers, email addresses and directions for every Denbighshire Leisure centre, plus FAQs, accessibility information and how to give feedback.">
+<meta name="theme-color" content="#073d47">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230d7185'/><text x='50' y='68' font-size='52' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'>DL</text></svg>">
+</head>
+<body data-page="contact">
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-header"></header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="crumbs"><a href="index.html">Home</a> / Contact</p>
+      <h1 data-cy="Cysylltu â ni">Contact us</h1>
+      <p>Every centre answers its own phone — you will get someone who knows the building, not a call centre.</p>
+    </div>
+  </section>
+
+  <div class="wrap"><p id="lang-note" hidden class="note" style="margin-top:1rem">Mae’r dudalen hon ar gael yn Gymraeg yn rhannol ar hyn o bryd. Mae cyfieithiad llawn ar y ffordd. Rydym yn croesawu gohebiaeth yn Gymraeg.</p></div>
+
+  <section class="section" id="find">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Directory</span>
+        <h2>Every centre, every number</h2>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Centre</th><th>Phone</th><th>Email</th><th><span class="visually-hidden">Map</span></th></tr></thead>
+          <tbody id="contact-list"></tbody>
+        </table>
+      </div>
+      <p class="small muted mt-2">We welcome correspondence in Welsh and English, and will reply in the language you write to us in.</p>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="message">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Send a message</span>
+        <h2>Ask us anything</h2>
+        <p>Fill this in and it will open an email to the right centre with your details already filled out. If you would rather talk to someone, every centre number is in the table above.</p>
+        <p class="small muted">We aim to reply within two working days. For anything urgent — a problem in the building, a lost child, a first aid matter — please ring the centre directly.</p>
+      </div>
+      <form class="card" id="contact-form" novalidate>
+        <div class="field">
+          <label for="form-name">Your name</label>
+          <input id="form-name" name="name" type="text" required autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="form-email">Email</label>
+          <input id="form-email" name="email" type="email" required autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="form-phone">Phone (optional)</label>
+          <input id="form-phone" name="phone" type="tel" autocomplete="tel">
+        </div>
+        <div class="field">
+          <label for="form-centre">Which centre?</label>
+          <select id="form-centre" name="centre"><option value="">Not centre-specific</option></select>
+        </div>
+        <div class="field">
+          <label for="form-topic">What is it about?</label>
+          <select id="form-topic" name="topic">
+            <option>General enquiry</option>
+            <option>Membership</option>
+            <option>Swimming lessons</option>
+            <option>Classes &amp; booking</option>
+            <option>Personal training</option>
+            <option>Venue or pitch hire</option>
+            <option>Accessibility</option>
+            <option>Feedback or a complaint</option>
+            <option>Working with us</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="form-message">Message</label>
+          <textarea id="form-message" name="message" required></textarea>
+        </div>
+        <button class="btn btn--accent btn--block" type="submit">Send message</button>
+        <p class="small muted" id="form-status" hidden>Your email app should have opened with the message ready to send. If nothing happened, email the centre directly using the table above.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section" id="faqs">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">FAQs</span>
+        <h2>Questions we get asked a lot</h2>
+      </div>
+      <div id="faq-list"></div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="accessibility">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Access for all</span>
+        <h2>Accessibility</h2>
+        <p>We want every centre to be usable by everyone. Here is what you can expect, and what to do if something is not right.</p>
+      </div>
+      <div class="grid grid--3">
+        <article class="card"><h3>Getting in</h3><p>Step-free entry at all centres, blue badge parking on site, and automatic or assisted doors at main receptions.</p></article>
+        <article class="card"><h3>Changing</h3><p>Accessible changing rooms at every centre, with a Changing Places facility at Nova Prestatyn.</p></article>
+        <article class="card"><h3>In the pool</h3><p>Pool hoists and steps at all five pools. Tell reception when you arrive and a lifeguard will set it up.</p></article>
+        <article class="card"><h3>Carers</h3><p>Registered carers accompanying a disabled member go free. Ask at reception about a carer card.</p></article>
+        <article class="card"><h3>Quieter sessions</h3><p>Low-sensory swim and play sessions run at selected centres — lights down, music off, smaller numbers.</p></article>
+        <article class="card"><h3>This website</h3><p>Built to WCAG 2.2 AA principles: keyboard navigable, high contrast in both light and dark modes, and readable at 200% zoom.</p></article>
+      </div>
+      <p class="small muted mt-2">If you hit a barrier — in a building or on this website — tell us and we will fix it. Email the centre concerned or use the form above.</p>
+    </div>
+  </section>
+
+  <section class="section" id="feedback">
+    <div class="wrap">
+      <h2>Feedback &amp; complaints</h2>
+      <div class="grid grid--3">
+        <article class="card"><h3>1. Tell the centre</h3><p>Most things are sorted fastest on the spot. Ask for the duty manager — they can usually act the same day.</p></article>
+        <article class="card"><h3>2. Put it in writing</h3><p>If it is not resolved, email the centre. We will acknowledge within two working days and give you a named contact.</p></article>
+        <article class="card"><h3>3. Escalate</h3><p>Still not right? Ask for it to go to the senior management team, who will respond within ten working days.</p></article>
+      </div>
+      <p class="mt-2">Compliments travel just as well — if a member of staff has made a difference to you, we would genuinely like to know.</p>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="privacy">
+    <div class="wrap">
+      <h2>Privacy &amp; your data</h2>
+      <details class="acc"><summary>What we collect</summary><div class="acc__body"><p>Your contact details, membership and payment information, and — where relevant — the health information you give us on your induction questionnaire. Swimming lesson records include your child’s progress against each wave.</p></div></details>
+      <details class="acc"><summary>Why we hold it</summary><div class="acc__body"><p>To run your membership, keep you safe while you train, and let you know about changes to sessions you have booked. We do not sell your data to anyone.</p></div></details>
+      <details class="acc"><summary>Your rights</summary><div class="acc__body"><p>You can ask to see, correct or delete the information we hold about you at any time. Email your centre and we will pass it to our data protection contact.</p></div></details>
+      <details class="acc" id="terms"><summary>Membership terms</summary><div class="acc__body"><p>Full membership terms and conditions — including the notice period, freeze policy and code of conduct — are on the <a href="memberships.html#terms">membership page</a> and are given to you in full when you join.</p></div></details>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our instructors — Denbighshire Leisure</title>
+<meta name="description" content="Meet the gym instructors, personal trainers, class instructors, swimming teachers and wellbeing coaches at every Denbighshire Leisure centre. Filter by centre or specialism.">
+<meta name="theme-color" content="#073d47">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230d7185'/><text x='50' y='68' font-size='52' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'>DL</text></svg>">
+</head>
+<body data-page="instructors">
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-header"></header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="crumbs"><a href="index.html">Home</a> / Our instructors</p>
+      <h1 data-cy="Ein hyfforddwyr">Our instructors</h1>
+      <p>Every instructor position across our gyms, studios and pools has a space here — so you can see exactly who covers what at your centre, and get in touch with the right person.</p>
+    </div>
+  </section>
+
+  <div class="wrap"><p id="lang-note" hidden class="note" style="margin-top:1rem">Mae’r dudalen hon ar gael yn Gymraeg yn rhannol ar hyn o bryd. Mae cyfieithiad llawn ar y ffordd.</p></div>
+
+  <section class="section--tight">
+    <div class="wrap">
+      <div class="grid grid--4">
+        <article class="card"><div class="card__icon" data-icon="users"></div><h3><span id="in-total">0</span> instructor spaces</h3><p>One reserved space for every position on the team, across every centre.</p></article>
+        <article class="card"><div class="card__icon" data-icon="pin"></div><h3><span id="in-centres-total">0</span> centres</h3><p>Gym floor, personal training, group exercise, swim and wellbeing teams.</p></article>
+        <article class="card"><div class="card__icon" data-icon="dumbbell"></div><h3>Free inductions</h3><p>Every new member gets a one-to-one induction and a written programme.</p></article>
+        <article class="card"><div class="card__icon" data-icon="star"></div><h3>Programme reviews</h3><p>Book a review with a gym instructor any time — included in your membership.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:1rem">
+    <div class="wrap">
+
+      <div class="filters">
+        <div class="field">
+          <label for="in-search">Search</label>
+          <input type="search" id="in-search" placeholder="Name, role or specialism…" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="in-centre">Centre</label>
+          <select id="in-centre"><option value="">All centres</option></select>
+        </div>
+        <div class="field">
+          <label for="in-type">Team</label>
+          <select id="in-type"><option value="">All teams</option></select>
+        </div>
+        <div class="field">
+          <label for="in-named" style="display:flex;align-items:center;gap:.5rem;min-height:48px">
+            <input type="checkbox" id="in-named" style="width:auto;min-height:0">
+            <span>Published profiles only</span>
+          </label>
+          <button class="btn btn--sm btn--ghost" type="button" id="in-reset">Clear filters</button>
+        </div>
+      </div>
+
+      <p class="result-count" id="in-count" role="status" aria-live="polite"></p>
+
+      <div class="note" style="margin-bottom:1.75rem">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+        <div>
+          <p><strong>Profiles are being added centre by centre.</strong> Spaces marked “profile coming soon” are real positions on the team — the role, centre and specialisms are accurate, and the name, photo and biography follow once each instructor has signed theirs off. Use <em>Enquire</em> on any card and the centre will put you through to the right person straight away.</p>
+        </div>
+      </div>
+
+      <div id="team-out"></div>
+
+      <div class="cta-band mt-3">
+        <div>
+          <h2>Want one-to-one coaching?</h2>
+          <p>Our personal trainers work with complete beginners, people returning after injury and competitive athletes. Blocks of sessions and pay-as-you-go are both available.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--light" href="contact.html">Enquire about PT</a>
+          <a class="btn btn--outline-light" href="timetable.html">See classes</a>
+        </div>
+      </div>
+
+      <section class="section--tight" id="join-team">
+        <h2>Work with us</h2>
+        <p class="lede">We are always interested in hearing from qualified instructors, personal trainers and swimming teachers across Denbighshire.</p>
+        <div class="grid grid--3">
+          <article class="card"><h3>Gym &amp; fitness</h3><p>Level 2 Gym Instructor as a minimum; Level 3 Personal Trainer for one-to-one work.</p></article>
+          <article class="card"><h3>Group exercise</h3><p>Studio cycling, circuits, yoga, Pilates and aqua qualifications all welcome.</p></article>
+          <article class="card"><h3>Swimming teachers</h3><p>Swim Wales / SEQ Level 2 teachers, with mentoring available for Level 1s.</p></article>
+        </div>
+        <div class="btn-row mt-2"><a class="btn" href="contact.html">Send us your CV</a></div>
+      </section>
+
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

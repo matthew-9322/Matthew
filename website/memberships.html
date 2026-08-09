@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memberships — Denbighshire Leisure</title>
+<meta name="description" content="Compare Denbighshire Leisure memberships: Premium Plus £49, Premium £42, joint, Core Gym, Over 60s off-peak and junior. Gym, swim and classes at every centre on one direct debit.">
+<meta name="theme-color" content="#073d47">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230d7185'/><text x='50' y='68' font-size='52' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'>DL</text></svg>">
+</head>
+<body data-page="memberships">
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-header"></header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="crumbs"><a href="index.html">Home</a> / Membership</p>
+      <h1 data-cy="Aelodaeth">Membership</h1>
+      <p>One direct debit. Every gym, every pool, every class, every centre in Denbighshire.</p>
+    </div>
+  </section>
+
+  <div class="wrap"><p id="lang-note" hidden class="note" style="margin-top:1rem">Mae’r dudalen hon ar gael yn Gymraeg yn rhannol ar hyn o bryd. Mae cyfieithiad llawn ar y ffordd.</p></div>
+
+  <section class="section">
+    <div class="wrap">
+
+      <div class="section-head" style="display:flex;flex-wrap:wrap;gap:1rem;align-items:end;justify-content:space-between;max-width:none">
+        <div>
+          <span class="eyebrow">Choose your plan</span>
+          <h2>Plans &amp; prices</h2>
+        </div>
+        <div class="toggle-group" id="price-mode" role="group" aria-label="Price type">
+          <button type="button" data-mode="monthly" aria-pressed="true">Standard</button>
+          <button type="button" data-mode="concession" aria-pressed="false">Concession</button>
+        </div>
+      </div>
+
+      <div class="grid grid--plans" id="plans"></div>
+
+      <p class="small muted mt-2">A £25 joining fee applies to Premium, Core Gym and Over 60s Premium Off-Peak memberships. Concession rates are available for over-60s, students, disabled members and people receiving qualifying benefits — bring proof when you sign up.</p>
+
+      <section class="section--tight" id="compare">
+        <h2>Side by side</h2>
+        <div class="table-scroll">
+          <table>
+            <thead id="compare-head"></thead>
+            <tbody id="compare-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section--tight" id="join">
+        <div class="cta-band">
+          <div>
+            <h2>Join today</h2>
+            <p>Sign up in any centre and you can be inducted and training the same day. Bring your bank details, and photo ID if you are claiming a concession rate.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn--light" href="contact.html">Start your membership</a>
+            <a class="btn btn--outline-light" href="centres.html">Find your centre</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section--tight" id="manage">
+        <h2>Manage my membership</h2>
+        <div class="grid grid--3">
+          <article class="card"><h3>Freeze</h3><p>Freeze for up to three months in any 12-month period for illness, injury, work or travel. Ask at reception or email your centre.</p></article>
+          <article class="card"><h3>Upgrade or downgrade</h3><p>Move between plans at any time — changes take effect from your next direct debit collection.</p></article>
+          <article class="card"><h3>Cancel</h3><p>Monthly memberships run on a rolling basis with one calendar month’s notice. No exit fee, no phone maze.</p></article>
+        </div>
+      </section>
+
+      <section class="section--tight" id="pay-as-you-go">
+        <h2>Not ready to commit?</h2>
+        <p class="lede">You do not need a membership to use us.</p>
+        <div class="grid grid--3">
+          <article class="card"><h3>Pay as you go</h3><p>Single gym sessions, swims and classes are available at every centre — just turn up, or book a class in advance to be safe.</p></article>
+          <article class="card"><h3>Swimming lessons</h3><p>Lessons are booked separately from membership, by monthly direct debit or in 12-week blocks.</p></article>
+          <article class="card"><h3>Junior activities</h3><p>Holiday camps, junior gym and family swim sessions are bookable session by session.</p></article>
+        </div>
+        <div class="btn-row mt-2"><a class="btn btn--ghost" href="contact.html">Ask about prices</a></div>
+      </section>
+
+      <section class="section--tight" id="terms">
+        <h2>The important bits</h2>
+        <details class="acc"><summary>Direct debit and payments</summary><div class="acc__body"><p>Monthly memberships are collected by direct debit, usually on the first working day of the month. Your first payment may be pro-rata depending on the date you join. All payments are protected by the Direct Debit Guarantee.</p></div></details>
+        <details class="acc"><summary>Notice period</summary><div class="acc__body"><p>One calendar month’s written notice is needed to cancel a monthly membership. Notice given part way through a month runs to the end of the following month.</p></div></details>
+        <details class="acc"><summary>Using your membership</summary><div class="acc__body"><p>Memberships are personal and cannot be transferred or shared. You will be asked to scan in at reception on each visit. Off-peak memberships are limited to the times shown on your plan.</p></div></details>
+        <details class="acc"><summary>Age limits</summary><div class="acc__body"><p>The fitness suite is open from age 16 unsupervised. Members aged 11–15 can train in supervised Junior Gym sessions after an induction with a coach. Some classes have their own minimum ages, shown on the timetable.</p></div></details>
+        <details class="acc"><summary>Health and safety</summary><div class="acc__body"><p>You will complete a short health questionnaire when you join. If you have a medical condition we may ask for your GP’s agreement before you start — this is to keep you safe, not to keep you out, and our exercise referral instructors can often help.</p></div></details>
+      </section>
+
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
